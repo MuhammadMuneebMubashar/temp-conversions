@@ -1,0 +1,34 @@
+temp_conversions = {
+    1: lambda temp: (temp + 273.15, 'K'),
+    2: lambda temp: (temp - 273.15 , 'C'),
+    3: lambda temp: ((temp - 32) * (5 / 9) + 273.15 , 'K'),
+    4: lambda temp: ((temp - 273.15) * (9 / 5) + 32 , 'F'),
+    5: lambda temp: ((temp * 9 / 5) + 32 , 'F'),
+    6: lambda temp: ((temp - 32) * (5 / 9) , 'C')}
+
+def user_input(prompt, lowerRange=0, upperRange=1, ranges=True):
+    while True:
+        try:
+            x = float(input(f"{prompt}\n : "))
+            if ranges:
+                if lowerRange <= x <= upperRange:
+                    return x
+                else:
+                    print("Please consider the range !")
+            else:
+                return x
+        except ValueError:
+            print("Please enter option numbers only !")
+
+def main():
+    while True:
+        conversionChoice = user_input(
+            "1. C ➡️ K\n2. K ➡️ C\n3. F ➡️ K\n4. K ➡️ F\n5. C ➡️ F\n6. F ➡️ C\n7. Exit", 1 , 7)
+        if conversionChoice == 7:
+            print("Thank You !")
+            return
+        inpTemp = user_input("Please enter temperature", ranges=False)
+        outTemp , unit = temp_conversions[conversionChoice](inpTemp)
+        print(f"{outTemp:.02f}° {unit}")
+if __name__ == "__main__":
+    main()
